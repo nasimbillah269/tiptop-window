@@ -72,7 +72,7 @@
         .hero { position: relative; height: 800px; overflow: hidden; background: #222; }
         .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
         .slide.active { opacity: 1; }
-        .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 6s ease; }
+        .slide img { width: 100%; transform: scale(1.06); transition: transform 6s ease; }
         .slide.active img { transform: scale(1); }
         .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 75%, rgba(0,0,0,.35) 100%); }
         .slide-caption { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; color: #fff; font-size: 30px; z-index: 2; text-shadow: 0 2px 12px rgba(0,0,0,.4); opacity: 0; transform: translateY(20px); transition: .8s .4s; }
