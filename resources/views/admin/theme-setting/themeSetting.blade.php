@@ -54,7 +54,7 @@
 
 @php
     $help = [
-        'hero'     => ['Big sliding images at the top of the homepage.', 'Best image size: 1920 × 800 px (wide).', true],
+        'hero'     => ['Big sliding images at the top of the homepage.', 'Best image size: 1920 × 800 px (wide). Other shapes get trimmed a little at the edges.', true],
         'category' => ['The "পণ্যের ধরন" (product types) image grid. Shown 3 per row.', 'Best image size: 1200 × 765 px.', true],
         'video'    => ['The video gallery. Paste a YouTube link; the image is the cover shown before playing. Shown 3 per row.', 'Best image size: 1280 × 800 px.', false],
         'banner'   => ['The two big side-by-side images with a heading (e.g. ব্র্যান্ড পরিষেবা / বিশ্ব প্রদর্শনী). Order 1 is the left image, Order 2 the right. Images are shown in black & white on the site.', 'Best image size: 1000 × 700 px.', true],

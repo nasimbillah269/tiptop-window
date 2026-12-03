@@ -69,19 +69,20 @@
         .btn-accent:hover { background: var(--accent-dark); }
 
         /* ---------- Hero slider ---------- */
-        .hero { position: relative; height: 800px; overflow: hidden; background: #222; }
+        /* Height follows the width at the slide images' 1920x800 shape, so the image fills it at every screen size: no black band */
+        .hero { position: relative; aspect-ratio: 1920 / 800; overflow: hidden; background: #222; }
         .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
         .slide.active { opacity: 1; }
-        .slide img { width: 100%; transform: scale(1.06); transition: transform 6s ease; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 6s ease; }
         .slide.active img { transform: scale(1); }
         .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 75%, rgba(0,0,0,.35) 100%); }
-        .slide-caption { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; color: #fff; font-size: 30px; z-index: 2; text-shadow: 0 2px 12px rgba(0,0,0,.4); opacity: 0; transform: translateY(20px); transition: .8s .4s; }
+        .slide-caption { position: absolute; left: 0; right: 0; bottom: 58px; text-align: center; color: #fff; font-size: 30px; z-index: 2; text-shadow: 0 2px 12px rgba(0,0,0,.4); opacity: 0; transform: translateY(20px); transition: .8s .4s; }
         .slide.active .slide-caption { opacity: 1; transform: none; }
         .hero-arrow { position: absolute; top: 47%; z-index: 5; width: 80px; height: 40px; border: 1.5px solid #fff; border-radius: 999px; background: rgba(0,0,0,.1); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
         .hero-arrow:hover { background: #fff; color: var(--text); }
         .hero-arrow.prev { left: 70px; }
         .hero-arrow.next { right: 70px; }
-        .hero-dots { position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 5; display: flex; gap: 10px; align-items: center; }
+        .hero-dots { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 5; display: flex; gap: 10px; align-items: center; }
         .hero-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: rgba(255,255,255,.6); cursor: pointer; padding: 0; transition: .2s; }
         .hero-dots button.active { width: 14px; height: 14px; background: transparent; border: 2px solid #fff; }
 
@@ -198,7 +199,6 @@
         @media (max-width: 991px) {
             .video-grid { grid-template-columns: repeat(2, 1fr); }
             .form-row.three { grid-template-columns: 1fr 1fr; }
-            .hero { height: 600px; }
             .hero-arrow.prev { left: 20px; } .hero-arrow.next { right: 20px; }
             .cat-grid { grid-template-columns: repeat(2, 1fr); }
             .split { grid-template-columns: 1fr; }
@@ -223,9 +223,9 @@
             .header-right .btn-accent { display: none; }
             .logo { font-size: 22px; letter-spacing: 2px; }
             .logo-img img, .site-header.scrolled .logo-img img { height: 52px; }
-            .hero { height: 460px; }
             .hero-arrow { width: 54px; height: 32px; top: 50%; }
-            .slide-caption { font-size: 20px; padding: 0 20px; }
+            .slide-caption { font-size: 16px; padding: 0 20px; bottom: 34px; }
+            .hero-dots { bottom: 12px; }
             .section { padding: 56px 0 70px; }
             .section-head h2 { font-size: 30px; }
             .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
