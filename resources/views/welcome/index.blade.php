@@ -25,8 +25,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TipTop Window</title>
-    <meta name="description" content="TipTop Window — হানিকম্ব, শাংগ্রি-লা, রোমান, রোলার, জেব্রা ও ভিনিসিয়ান ব্লাইন্ডস।">
+    {{-- SEO from Admin > General Setting > SEO Optimize (falls back to the site title) --}}
+    @php
+        $seoTitle = trim((string) general()->meta_title) ?: (general()->title ?: 'Tiptop Window');
+        $seoDesc  = trim((string) general()->meta_description) ?: ($seoTitle . ' — হানিকম্ব, শাংগ্রি-লা, রোমান, রোলার, জেব্রা ও ভিনিসিয়ান ব্লাইন্ডস।');
+        $seoImage = asset(general()->logo ? general()->logo() : general()->favicon());
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="title" content="{{ $seoTitle }}">
+    <meta name="description" content="{{ $seoDesc }}">
+    @if(general()->meta_keyword)<meta name="keywords" content="{{ general()->meta_keyword }}">@endif
+
+    @if(general()->meta_author)<meta name="author" content="{{ general()->meta_author }}">@endif
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ general()->title ?: $seoTitle }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDesc }}">
+    <meta property="og:url" content="{{ route('index') }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDesc }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
     <link rel="canonical" href="{{ route('index') }}">
     <link rel="icon" href="{{ asset(general()->favicon()) }}">
     <link rel="apple-touch-icon" href="{{ asset(general()->favicon()) }}">
