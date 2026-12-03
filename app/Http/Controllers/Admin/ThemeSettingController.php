@@ -100,7 +100,7 @@ class ThemeSettingController extends Controller
     private function validated(Request $r, string $section, bool $creating): array
     {
         $rules = [
-            'title' => ($section === 'video' ? 'nullable' : 'required') . '|string|max:255',
+            'title' => (in_array($section, ['video', 'category']) ? 'nullable' : 'required') . '|string|max:255',
             'image' => ($creating ? 'required' : 'nullable') . '|image|mimes:jpeg,jpg,png,webp|max:4096',
             'sort'  => 'nullable|integer|min:0|max:9999',
         ];

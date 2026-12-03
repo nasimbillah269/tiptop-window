@@ -309,8 +309,8 @@
         <div class="cat-grid">
             @foreach($categories as $cat)
                 <a href="#contact-form" class="cat-card reveal">
-                    <div class="thumb"><img src="{{ $cat->imageUrl() }}" alt="{{ $cat->title }}" loading="lazy"></div>
-                    <h3>{{ $cat->title }}</h3>
+                    <div class="thumb"><img src="{{ $cat->imageUrl() }}" alt="{{ $cat->title ?: 'Window blinds' }}" loading="lazy"></div>
+                    @if($cat->title)<h3>{{ $cat->title }}</h3>@endif
                 </a>
             @endforeach
         </div>

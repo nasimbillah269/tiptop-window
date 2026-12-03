@@ -71,7 +71,7 @@
 </div>
 
 @foreach($sections as $section => $label)
-@php [$what, $size, $titleShown] = $help[$section]; @endphp
+@php [$what, $size, $titleShown] = $help[$section]; $titleRequired = $titleShown && $section !== 'category'; @endphp
 <div class="ts-panel {{ $tab === $section ? 'active' : '' }}" id="panel-{{ $section }}">
 
     <div class="ts-help"><strong>{{ $label }}:</strong> {{ $what }} {{ $size }}</div>
@@ -99,8 +99,8 @@
                         </div>
                         <div class="col-md-8">
                             <div class="form-group">
-                                <label>{{ $section === 'video' ? 'Video name (not shown on the site)' : 'Title' }} @if($titleShown)<span class="text-danger">*</span>@endif</label>
-                                <input type="text" name="title" class="form-control" maxlength="255" {{ $titleShown ? 'required' : '' }}
+                                <label>{{ $section === 'video' ? 'Video name (not shown on the site)' : 'Title' }}@if($section === 'category') <small class="text-muted">(optional)</small>@endif @if($titleRequired)<span class="text-danger">*</span>@endif</label>
+                                <input type="text" name="title" class="form-control" maxlength="255" {{ $titleRequired ? 'required' : '' }}
                                        placeholder="{{ ['hero' => 'e.g. আপনার জানালার জন্য প্রিমিয়াম ব্লাইন্ডস', 'category' => 'e.g. রোলার ব্লাইন্ডস', 'video' => 'e.g. Roller blinds installation', 'banner' => 'e.g. ব্র্যান্ড পরিষেবা'][$section] }}">
                             </div>
                             @if($section === 'video')
@@ -155,8 +155,8 @@
                             <form class="ts-body" action="{{ route('admin.themeSettingAction', ['update', $item->id]) }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group">
-                                    <label>{{ $section === 'video' ? 'Video name (not shown)' : 'Title' }}</label>
-                                    <input type="text" name="title" class="form-control form-control-sm" value="{{ $item->title }}" maxlength="255" {{ $titleShown ? 'required' : '' }}>
+                                    <label>{{ $section === 'video' ? 'Video name (not shown)' : 'Title' }}@if($section === 'category') <small class="text-muted">(optional)</small>@endif</label>
+                                    <input type="text" name="title" class="form-control form-control-sm" value="{{ $item->title }}" maxlength="255" {{ $titleRequired ? 'required' : '' }}>
                                 </div>
                                 @if($section === 'video')
                                 <div class="form-group">
