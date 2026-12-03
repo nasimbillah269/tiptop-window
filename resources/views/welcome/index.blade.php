@@ -245,6 +245,10 @@
             .header-right .btn-accent { padding: 7px 14px; font-size: 13px; }
         }
         @media (max-width: 600px) {
+            /* Phones: header is its own white bar above the hero (not on top of the image) and sticks on scroll */
+            .site-header, .site-header.scrolled { position: sticky; top: 0; background: #fff; color: var(--text); box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+            .navbar, .site-header.scrolled .navbar { padding: 10px 12px; }
+            .logo-img, .site-header.scrolled .logo-img { box-shadow: none; padding: 0; }
             .header-right { gap: 12px; }
             .header-right .btn-accent { display: none; }
             .logo { font-size: 22px; letter-spacing: 2px; }
