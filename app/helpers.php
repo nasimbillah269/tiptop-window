@@ -24,12 +24,12 @@ function general(){
 
 // WhatsApp number used by every "Chat on WhatsApp" link on the site (international format, digits only).
 function whatsappNumber(){
-  return '8801333340271';
+  return '8801842025454';
 }
 
 // Readable form of the same number for display.
 function whatsappDisplay(){
-  return '+880 1333-340271';
+  return '+880 1842-025454';
 }
 
 // wa.me link, optionally with a pre-filled message.
