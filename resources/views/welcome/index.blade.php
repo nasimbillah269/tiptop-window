@@ -40,7 +40,6 @@
             --text: #1d1d1d;
             --muted: #555;
             --cream: #faf6f0;
-            --container: 1460px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
@@ -48,7 +47,13 @@
         a { color: inherit; text-decoration: none; }
         img { display: block; max-width: 100%; }
         ul { list-style: none; }
-        .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+        /* Bootstrap 5 .container: same breakpoints and widths as the rest of the site's framework */
+        .container { width: 100%; margin-right: auto; margin-left: auto; padding-right: .75rem; padding-left: .75rem; }
+        @media (min-width: 576px)  { .container { max-width: 540px; } }
+        @media (min-width: 768px)  { .container { max-width: 720px; } }
+        @media (min-width: 992px)  { .container { max-width: 960px; } }
+        @media (min-width: 1200px) { .container { max-width: 1140px; } }
+        @media (min-width: 1400px) { .container { max-width: 1320px; } }
         svg.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
         /* ---------- Header ---------- */
